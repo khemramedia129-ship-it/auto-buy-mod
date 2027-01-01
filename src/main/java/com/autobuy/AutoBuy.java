@@ -32,7 +32,7 @@ public class AutoBuy implements ClientModInitializer {
     private Step step = Step.IDLE;
     private int wait;
     private int age;
-    private String command = "buy";
+    private String command = "shop";
 
     @Override
     public void onInitializeClient() {
@@ -144,12 +144,12 @@ public class AutoBuy implements ClientModInitializer {
     private void loadConfig() {
         Path path = FabricLoader.getInstance().getConfigDir().resolve("autobuy.properties");
         try {
-            if (Files.notExists(path)) Files.writeString(path, "command=buy\n");
+            if (Files.notExists(path)) Files.writeString(path, "command=shop\n");
             Properties p = new Properties();
             try (Reader r = Files.newBufferedReader(path)) {
                 p.load(r);
             }
-            command = p.getProperty("command", "buy").trim().replaceFirst("^/", "");
+            command = p.getProperty("command", "shop").trim().replaceFirst("^/", "");
         } catch (IOException e) {
             System.err.println("AutoBuy config error: " + e.getMessage());
         }
