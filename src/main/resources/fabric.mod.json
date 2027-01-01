@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "autobuy",
+  "version": "1.1.0",
+  "name": "Auto Buy Bone",
+  "environment": "client",
+  "entrypoints": { "client": ["com.autobuy.AutoBuy"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
